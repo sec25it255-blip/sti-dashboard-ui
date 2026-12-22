@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Student Talent Intelligence & Event Allocation System (STI)
 
 > **Right Student. Right Opportunity. Better Outcomes.**
@@ -43,3 +44,7 @@ pytest -v
 ```bash
 docker compose up --build
 ```
+=======
+# sti-dashboard-ui
+event organisation web
+>>>>>>> 1fbd6862f6dba84a55c319a1070f25208452a145
