@@ -1,0 +1,588 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --sti-red: #e35252;
+    --sti-red-hover: #cc3e3e;
+    --sti-coral: #f05f4b;
+    --sti-vibrant: #fa7950;
+    --sti-orange: #ffa142;
+    --sti-bg: #fff8f5;
+    --sti-card: #ffffff;
+    --sti-text: #292524;
+    --sti-muted: #78716c;
+    --sti-border: #f3d9d1;
+    --sti-soft-surface: #fff3ee;
+  }
+
+  html,
+  body,
+  #root {
+    background-color: var(--sti-bg) !important;
+    background-image: none !important;
+    color: var(--sti-text);
+    min-height: 100vh;
+    font-family:
+      "Inter",
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.015em;
+  }
+
+  select,
+  option,
+  optgroup {
+    background-color: var(--sti-card);
+    color: var(--sti-text);
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+    -webkit-text-fill-color: var(--sti-text) !important;
+    caret-color: var(--sti-text);
+    border-color: var(--sti-border);
+  }
+
+  * {
+    border-color: var(--sti-border);
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--sti-bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #e7c9bf;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #d4a698;
+  }
+}
+
+/* =========================================================
+   Main Canvas & Clean Solid Header Banner
+   ========================================================= */
+
+.bg-canvas {
+  background-color: var(--sti-bg) !important;
+  background-image: none !important;
+}
+
+.sti-welcome-banner {
+  background-color: #ffffff;
+  border: 1px solid var(--sti-border);
+  border-top: 3px solid var(--sti-red);
+  border-radius: 0.875rem;
+  padding: 1.125rem 1.5rem;
+  box-shadow: 0 1px 2px rgba(41, 37, 36, 0.04);
+}
+
+/* =========================================================
+   Deep Burgundy / Dark Terracotta Sidebar & Mobile Header
+   ========================================================= */
+
+.bg-sidebar {
+  background-color: #7c2d2d !important;
+  background-image: none !important;
+  border-color: #a65345 !important;
+  color: #fff7ed !important;
+  box-shadow: none !important;
+}
+
+header.bg-sidebar {
+  background-color: #7c2d2d !important;
+  background-image: none !important;
+  border-bottom: 1px solid #a65345 !important;
+  box-shadow: none !important;
+}
+
+.bg-sidebar * {
+  border-color: #a65345 !important;
+}
+
+.bg-sidebar .text-zinc-50,
+.bg-sidebar .text-zinc-100,
+.bg-sidebar .text-zinc-900 {
+  color: #fff7ed !important;
+}
+
+.bg-sidebar .text-zinc-200,
+.bg-sidebar .text-zinc-300 {
+  color: #fff7ed !important;
+}
+
+.bg-sidebar .text-zinc-400,
+.bg-sidebar .text-zinc-500,
+.bg-sidebar .text-zinc-700 {
+  color: #ffedd5 !important;
+}
+
+.bg-sidebar .text-violet-200,
+.bg-sidebar .text-violet-300,
+.bg-sidebar .text-violet-400 {
+  color: #fff7ed !important;
+}
+
+.bg-sidebar .bg-violet-600 {
+  background-color: #c2412d !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Active navigation item */
+.bg-sidebar nav a[class*="bg-violet-600/15"],
+.bg-sidebar nav a.sti-nav-active {
+  background-color: #fff1e8 !important;
+  background-image: none !important;
+  color: #c2412d !important;
+  border-color: transparent !important;
+  font-weight: 600;
+  box-shadow: none !important;
+}
+
+.bg-sidebar nav a[class*="bg-violet-600/15"] svg,
+.bg-sidebar nav a.sti-nav-active svg {
+  color: #c2412d !important;
+}
+
+/* Normal / inactive navigation items */
+.bg-sidebar nav a:not([class*="bg-violet-600/15"]):not(.sti-nav-active) {
+  color: #fff7ed !important;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.bg-sidebar nav a:not([class*="bg-violet-600/15"]):not(.sti-nav-active) svg {
+  color: #fff7ed !important;
+}
+
+.bg-sidebar nav a:not([class*="bg-violet-600/15"]):not(.sti-nav-active):hover {
+  background-color: #963f35 !important;
+  color: #fff7ed !important;
+}
+
+/* Sidebar footer user card & controls */
+.bg-sidebar .bg-elevated\/60,
+.bg-sidebar [class*="bg-elevated/60"] {
+  background-color: #6d2626 !important;
+  border-color: #a65345 !important;
+}
+
+.bg-sidebar a[class*="bg-elevated/60"]:hover,
+.bg-sidebar .hover\:bg-elevated:hover {
+  background-color: #963f35 !important;
+  color: #fff7ed !important;
+}
+
+.bg-sidebar .hover\:text-zinc-100:hover,
+.bg-sidebar .hover\:text-zinc-200:hover {
+  color: #fff7ed !important;
+}
+
+.bg-sidebar .bg-violet-600\/25 {
+  background-color: #fff1e8 !important;
+  background-image: none !important;
+  border-color: #a65345 !important;
+  color: #c2412d !important;
+}
+
+.bg-sidebar button.hover\:text-red-300:hover {
+  background-color: #963f35 !important;
+  color: #fff1e8 !important;
+}
+
+.bg-sidebar .bg-violet-600.text-white {
+  background-color: #fff1e8 !important;
+  color: #c2412d !important;
+}
+
+.bg-sidebar .text-xs.text-zinc-500 {
+  color: #fed7aa !important;
+}
+
+/* =========================================================
+   Clean White Cards (Natural Shadows, No Glow)
+   ========================================================= */
+
+.sti-card {
+  @apply bg-surface border border-border rounded-xl;
+  background-color: var(--sti-card);
+  border-color: var(--sti-border);
+  box-shadow: 0 1px 3px rgba(41, 37, 36, 0.05), 0 1px 2px rgba(41, 37, 36, 0.03);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sti-stat-card {
+  @apply sti-card cursor-pointer relative overflow-hidden;
+  background-color: #ffffff;
+  border-top: 3px solid var(--sti-coral);
+}
+
+.sti-stat-card:hover {
+  border-color: #e9bfb3;
+  border-top-color: var(--sti-red);
+  box-shadow: 0 4px 12px rgba(41, 37, 36, 0.08);
+}
+
+.sti-elevated {
+  @apply bg-elevated border border-border rounded-xl;
+  background-color: var(--sti-soft-surface);
+  border-color: var(--sti-border);
+}
+
+/* =========================================================
+   Form Controls (Clean Solid Focus States)
+   ========================================================= */
+
+.sti-input,
+.sti-select {
+  @apply w-full bg-white border rounded-lg px-3.5 py-2 text-sm;
+  border-color: #e2cfc8;
+  color: var(--sti-text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sti-input::placeholder {
+  color: #a8a29e;
+}
+
+.sti-input:hover,
+.sti-select:hover {
+  border-color: #d9b8ad;
+}
+
+.sti-input:focus,
+.sti-select:focus {
+  outline: none;
+  border-color: var(--sti-red);
+  box-shadow: 0 0 0 2px rgba(227, 82, 82, 0.15);
+}
+
+/* =========================================================
+   Solid Buttons (No Gradients, No Glow)
+   ========================================================= */
+
+.sti-btn-primary {
+  @apply inline-flex items-center justify-center gap-2 text-white text-sm font-medium px-4 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed;
+  background-color: var(--sti-red);
+  background-image: none;
+  box-shadow: 0 1px 2px rgba(41, 37, 36, 0.08);
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.sti-btn-primary:hover:not(:disabled) {
+  background-color: var(--sti-red-hover);
+}
+
+.sti-btn-primary:focus-visible {
+  outline: 2px solid var(--sti-orange);
+  outline-offset: 2px;
+}
+
+.sti-btn-primary:active:not(:disabled) {
+  background-color: #b83232;
+  transform: scale(0.98);
+}
+
+.sti-btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 text-sm font-medium px-4 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed;
+  background-color: #ffffff;
+  color: var(--sti-text);
+  border: 1px solid var(--sti-border);
+  box-shadow: 0 1px 2px rgba(41, 37, 36, 0.03);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.sti-btn-secondary:hover:not(:disabled) {
+  background-color: var(--sti-soft-surface);
+  border-color: #e6bfb2;
+  color: var(--sti-text);
+}
+
+.sti-btn-secondary:focus-visible {
+  outline: 2px solid var(--sti-coral);
+  outline-offset: 2px;
+}
+
+.sti-btn-secondary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.sti-btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 text-sm font-medium px-3 py-1.5 rounded-lg transition-colors;
+  color: var(--sti-muted);
+}
+
+.sti-btn-ghost:hover {
+  color: var(--sti-text);
+  background-color: var(--sti-soft-surface);
+}
+
+/* =========================================================
+   Status Dots (Clean & Static — No Pulse/Glow)
+   ========================================================= */
+
+.sti-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.sti-status-dot-success {
+  background-color: #059669;
+}
+
+.sti-status-dot-warning {
+  background-color: #d97706;
+}
+
+.sti-status-dot-info {
+  background-color: var(--sti-coral);
+}
+
+.sti-status-dot-danger {
+  background-color: #dc2626;
+}
+
+/* =========================================================
+   Tables, Interactive Cards, Modals & Empty States
+   ========================================================= */
+
+thead {
+  background-color: var(--sti-soft-surface) !important;
+  background-image: none !important;
+  color: var(--sti-text) !important;
+}
+
+thead th {
+  color: #574c48 !important;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+  background-color: #fff6f2 !important;
+}
+
+tbody tr td[colspan] {
+  background-color: #fffbfa;
+  border-top: 1px solid var(--sti-border);
+}
+
+.sti-interactive-card {
+  position: relative;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sti-interactive-card:hover {
+  border-color: #e6bfb2 !important;
+  box-shadow: 0 6px 16px rgba(41, 37, 36, 0.08);
+}
+
+.bg-black\/70,
+.bg-black\/75 {
+  background-color: rgba(41, 37, 36, 0.5) !important;
+}
+
+/* Clean solid empty state icon */
+.sti-empty-panel {
+  background-color: #ffffff;
+}
+
+.sti-empty-ring {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border-radius: 0.875rem;
+  background-color: var(--sti-soft-surface);
+  border: 1px solid var(--sti-border);
+}
+
+.sti-empty-ring .h-10.w-10 {
+  background-color: #ffffff !important;
+  border-color: var(--sti-border) !important;
+  color: var(--sti-coral) !important;
+}
+
+/* Clean skeleton placeholder (shown only during active data loading) */
+.sti-skeleton {
+  background-color: #f5ebe6;
+  border: 1px solid #f3d9d1;
+  animation: sti-skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes sti-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* =========================================================
+   Light Theme Readability Mapping (Solid Palette Harmony)
+   ========================================================= */
+
+.text-zinc-50,
+.text-zinc-100,
+.text-zinc-900 {
+  color: #292524 !important;
+}
+.text-zinc-200 {
+  color: #3f3a37 !important;
+}
+.text-zinc-300 {
+  color: #57534e !important;
+}
+.text-zinc-400,
+.text-zinc-500 {
+  color: #78716c !important;
+}
+.text-violet-200,
+.text-violet-300 {
+  color: #c63e3e !important;
+}
+.text-violet-400,
+.text-violet-600 {
+  color: #e35252 !important;
+}
+.text-emerald-300,
+.text-emerald-400 {
+  color: #047857 !important;
+}
+.text-amber-200,
+.text-amber-300,
+.text-amber-400 {
+  color: #b45309 !important;
+}
+.text-red-300,
+.text-red-400 {
+  color: #b91c1c !important;
+}
+.text-sky-300 {
+  color: #b45309 !important;
+}
+.hover\:text-zinc-100:hover,
+.hover\:text-zinc-200:hover,
+.hover\:text-zinc-900:hover {
+  color: #292524 !important;
+}
+.hover\:text-violet-300:hover {
+  color: #b83232 !important;
+}
+.hover\:border-zinc-700:hover {
+  border-color: #e6bfb2 !important;
+}
+.bg-zinc-800\/80 {
+  background-color: #fff3ee !important;
+  color: #57534e !important;
+  border-color: #f3d9d1 !important;
+}
+.border-zinc-700\/60 {
+  border-color: #f3d9d1 !important;
+}
+.hover\:bg-zinc-800:hover {
+  background-color: #fff3ee !important;
+}
+.bg-elevated\/50,
+.bg-elevated\/40,
+.bg-elevated\/60 {
+  background-color: #fff6f2 !important;
+}
+
+.bg-violet-500\/15 {
+  background-color: rgba(227, 82, 82, 0.1) !important;
+  border-color: rgba(227, 82, 82, 0.25) !important;
+}
+
+.bg-sky-500\/15 {
+  background-color: rgba(255, 161, 66, 0.14) !important;
+  border-color: rgba(255, 161, 66, 0.35) !important;
+}
+
+.sti-card a[class*="text-violet-"]:hover {
+  color: #b83232 !important;
+}
+
+/* Remove automatic pop/shake animations */
+.animate-sti-pop,
+.animate-sti-shake {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+   Responsive Safety & Mobile Touch Ergonomics
+   ========================================================= */
+
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.sti-card {
+  max-width: 100%;
+}
+
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 640px) {
+  .sti-welcome-banner {
+    padding: 1rem 1.125rem;
+  }
+
+  .sti-btn-primary,
+  .sti-btn-secondary {
+    min-height: 40px;
+  }
+
+  .sti-input,
+  .sti-select {
+    min-height: 40px;
+  }
+
+  .sti-stat-card {
+    padding: 0.875rem;
+  }
+}
